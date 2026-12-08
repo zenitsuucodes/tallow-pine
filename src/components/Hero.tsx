@@ -270,7 +270,7 @@ export default function Hero() {
         ))}
       </div>
 
-      <div className="relative mx-auto grid max-w-[1240px] gap-16 px-6 sm:pl-24 sm:pr-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12 xl:pl-28">
+      <div className="relative mx-auto grid max-w-[1240px] gap-16 px-6 sm:pl-24 sm:pr-8 lg:grid-cols-[0.97fr_1.03fr] lg:gap-12 xl:pl-28">
         <div className="pt-4 lg:pt-10">
           <motion.p
             initial={{ opacity: 0, y: 10 }}
@@ -280,11 +280,11 @@ export default function Hero() {
             <span className="h-2 w-2 rounded-full bg-tallow shadow-[0_0_0_4px_rgba(221,161,58,.22)]" />
             Bookkeeping &amp; tax · {company.area}
           </motion.p>
-          <h1 className="mt-6 font-serif text-[clamp(3.4rem,7.4vw,6.9rem)] leading-[0.94] tracking-[-0.015em] text-pine">
+          <h1 className="mt-6 font-serif text-[clamp(3.2rem,6.6vw,6.2rem)] leading-[0.94] tracking-[-0.015em] text-pine">
             {['Every line,', 'accounted'].map((w, i) => (
               <motion.span
                 key={w}
-                className="block"
+                className="block whitespace-nowrap"
                 initial={{ opacity: 0, y: 28, filter: 'blur(6px)' }}
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 transition={{ delay: 0.1 + i * 0.12, duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}

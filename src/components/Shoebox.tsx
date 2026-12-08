@@ -469,9 +469,9 @@ function Rig({ p }: { p: RefObject<number> }) {
     cur.current += (p.current - cur.current) * Math.min(1, dt * 4)
     const a = size.width / size.height
     const narrow = size.width < 820
-    const k = narrow ? Math.min(3.6, Math.max(1.6, 1.5 / Math.max(a, 0.3))) : a < 1.45 ? 1.85 : 1.6
+    const k = narrow ? Math.min(3.6, Math.max(1.6, 1.7 / Math.max(a, 0.3))) : a < 1.45 ? 1.85 : 1.6
     const dolly = 1.04 - cur.current * 0.07
-    const lookX = narrow ? -0.2 : -1.55 - Math.max(0, a - 1.6) * 0.6
+    const lookX = narrow ? -0.4 : -1.55 - Math.max(0, a - 1.6) * 0.6
     camera.position.set(lookX + 1.6 * k, 4.4 * k * dolly, 6.4 * k * dolly)
     camera.lookAt(lookX, narrow ? 1.3 : -0.2, 0.25)
   })
