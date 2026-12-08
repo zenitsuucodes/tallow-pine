@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f4eedf;
+  --color-paper-2: #ebe2ca;
+  --color-card: #fbf8ef;
+  --color-rule: #bad1bf;
+  --color-rule-2: #d8e6db;
+  --color-margin: #cf5a4c;
+  --color-pine: #1d3a2b;
+  --color-pine-2: #2b5541;
+  --color-pine-3: #4a7c62;
+  --color-ink: #17201b;
+  --color-muted: #5b675e;
+  --color-tallow: #dda13a;
+  --color-tallow-2: #f3d58f;
+  --color-sticky: #f7e27a;
+
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-hand: "Caveat", cursive;
+
+  --animate-marquee: marquee var(--duration) linear infinite;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  --animate-shimmer: shimmer 2.6s linear infinite;
+  --animate-border-beam: border-beam calc(var(--duration) * 1s) linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-100% - var(--gap))); }
+  }
+  @keyframes marquee-vertical {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(-100% - var(--gap))); }
+  }
+  @keyframes shimmer {
+    0% { transform: translateX(-120%) skewX(-18deg); }
+    60%, 100% { transform: translateX(260%) skewX(-18deg); }
+  }
+  @keyframes border-beam {
+    100% { offset-distance: 100%; }
+  }
+}
+
+html { background: var(--color-paper); color: var(--color-ink); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+::selection { background: var(--color-tallow-2); color: var(--color-ink); }
+
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* Ledger paper: horizontal rules + red double margin */
+.ruled {
+  --rule: 34px;
+  --m: 64px;
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(to right,
+      transparent calc(var(--m) - 1px), color-mix(in oklab, var(--color-margin) 70%, transparent) calc(var(--m) - 1px),
+      color-mix(in oklab, var(--color-margin) 70%, transparent) var(--m), transparent var(--m),
+      transparent calc(var(--m) + 4px), color-mix(in oklab, var(--color-margin) 55%, transparent) calc(var(--m) + 4px),
+      color-mix(in oklab, var(--color-margin) 55%, transparent) calc(var(--m) + 5px), transparent calc(var(--m) + 5px)),
+    repeating-linear-gradient(to bottom,
+      transparent 0 calc(var(--rule) - 1px),
+      color-mix(in oklab, var(--color-rule) 75%, transparent) calc(var(--rule) - 1px) var(--rule));
+}
+@media (max-width: 640px) { .ruled { --m: 18px; } }
+
+.ruled-faint {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 33px, color-mix(in oklab, var(--color-rule) 45%, transparent) 33px 34px);
+}
+
+.grid-paper {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--color-rule) 40%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-rule) 40%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.dots {
+  background-image: radial-gradient(color-mix(in oklab, var(--color-pine) 22%, transparent) 1px, transparent 1.4px);
+  background-size: 18px 18px;
+}
+
+.paper-shadow {
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.7) inset,
+    0 1px 2px rgba(40,30,10,.08),
+    0 8px 18px -6px rgba(40,30,10,.18),
+    0 30px 60px -24px rgba(29,58,43,.28);
+}
+
+.dot-leader {
+  flex: 1;
+  border-bottom: 1.5px dotted color-mix(in oklab, var(--color-ink) 30%, transparent);
+  transform: translateY(-4px);
+  margin: 0 8px;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+}
